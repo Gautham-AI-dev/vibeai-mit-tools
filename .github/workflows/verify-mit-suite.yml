@@ -1,0 +1,26 @@
+name: Verify MIT Benchmarks & Tools
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Reproduce 140-Turn KV Benchmark & PanelForge (13/13)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify ContextPress Benchmark SHA256SUMS
+        working-directory: benchmarks/contextpress-v261
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Run 140-Turn Deterministic KV-Cache Benchmark
+        working-directory: benchmarks/contextpress-v261
+        run: python -I benchmark_contextpress.py
+      - name: Run PanelForge v1.1.0 Isolated Unit Suite (13/13)
+        working-directory: panel-forge
+        run: python -I -m unittest discover -s tests -v

@@ -1,0 +1,62 @@
+{
+  "schema": "vibeai.panelforge.session_sample.v1",
+  "version": "1.0.0",
+  "topic": "Post-quantum webhook signature verification and edge replay protection",
+  "engine": "blueprint",
+  "panel_seats": [
+    {
+      "seat_id": "seat-1",
+      "role_title": "Chair of Cryptographic Foundations & Protocol Security",
+      "caliber_archetype": "Principal Cryptographer & IETF/NIST Security Reviewer"
+    },
+    {
+      "seat_id": "seat-2",
+      "role_title": "Principal Systems, Runtime & Edge Infrastructure Architect",
+      "caliber_archetype": "Distinguished Systems & Distributed-Infrastructure Engineer"
+    },
+    {
+      "seat_id": "seat-3",
+      "role_title": "Lead Multi-Agent Orchestration & Context-Engineering Researcher",
+      "caliber_archetype": "Staff AI Agent Systems & Evaluation Scientist"
+    },
+    {
+      "seat_id": "seat-4",
+      "role_title": "Adversarial Red-Team, Assumption Critic & Failure-Mode Auditor",
+      "caliber_archetype": "Principal Security & Epistemic Red-Team Lead"
+    }
+  ],
+  "doc_impact_summary": {
+    "auto_modified_existing_docs": false,
+    "acceptance_gate": "HUMAN_REVIEW_REQUIRED_BEFORE_APPLYING_EDITS",
+    "impacted_count": 3,
+    "impacts": [
+      {
+        "relative_path": "docs/ARCHITECTURE.md",
+        "doc_role": "architecture_and_design_spec",
+        "priority": "HIGH",
+        "relevance_score": 10.0,
+        "affected_headings": [
+          "## Webhook Delivery & Replay Ledger"
+        ]
+      },
+      {
+        "relative_path": "STATUS.md",
+        "doc_role": "handoff_and_status_ledger",
+        "priority": "HIGH",
+        "relevance_score": 8.5,
+        "affected_headings": [
+          "## Security Backlog & Milestones"
+        ]
+      },
+      {
+        "relative_path": "README.md",
+        "doc_role": "readme_and_quickstart",
+        "priority": "MEDIUM",
+        "relevance_score": 5.0,
+        "affected_headings": [
+          "## Verification Quickstart"
+        ]
+      }
+    ]
+  }
+}
