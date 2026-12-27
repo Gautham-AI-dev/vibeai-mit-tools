@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibeai-mit-mcp"
+version = "2.6.1"
+description = "Zero-dependency local MIT MCP server for read-only MCP config discovery, KV prompt-cache cost simulation, pre-push manifest hygiene, 5-field cross-agent handoffs, and multi-agent research panel planning."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Vibe AI Tools", email = "security@vibeaitools.pro" }]
+keywords = ["mcp", "model-context-protocol", "kv-cache", "prompt-caching", "security", "ai-agents"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://vibeaitools.pro/verify/"
+Repository = "https://github.com/Gautham-AI-dev/vibeai-mit-tools"
+Security = "https://vibeaitools.pro/.well-known/security.txt"
+
+[project.scripts]
+vibeai-mit-mcp = "vibeai_mit_mcp:main"
+
+[tool.setuptools]
+py-modules = ["vibeai_mit_mcp"]
