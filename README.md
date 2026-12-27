@@ -3,6 +3,8 @@
 [![Verify MIT Benchmarks & Tools](https://github.com/Gautham-AI-dev/vibeai-mit-tools/actions/workflows/verify-mit-suite.yml/badge.svg)](https://github.com/Gautham-AI-dev/vibeai-mit-tools/actions/workflows/verify-mit-suite.yml)
 [![vibeai-mit-tools MCP server](https://glama.ai/mcp/servers/Gautham-AI-dev/vibeai-mit-tools/badges/score.svg)](https://glama.ai/mcp/servers/Gautham-AI-dev/vibeai-mit-tools)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gautham-ai-dev-vibeai-mit-tools-51779d88/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gautham-ai-dev-vibeai-mit-tools-51779d88)
+
 [![Zero Dependencies](https://img.shields.io/badge/Python_3.10+-Zero_External_Deps-2563EB.svg)](vibeai_mit_mcp.py)
 
 Zero-dependency **local Python STDIO MCP server (`vibeai_mit_mcp.py`)**, **reproducible 140-turn KV prompt-cache benchmark**, and **standalone MIT CLI tools** for AI coding agents (**Claude Code, Claude Desktop, Codex, Cursor, Windsurf, VS Code, Antigravity, and local Ollama**), maintained by [Vibe AI Tools](https://vibeaitools.pro/verify/).
