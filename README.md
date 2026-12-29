@@ -39,18 +39,18 @@ You can inspect `vibeai-mit-tools` before installing it locally on the [Glama MC
 
 ---
 
-## Reproducible 140-Turn KV Prompt-Cache Benchmark (`benchmarks/contextpress-v261/`)
+## Reproducible 140-Turn Synthetic KV Prompt-Cache Simulation (`benchmarks/contextpress-v261/`)
 
-![ContextPress 140-Turn KV Prompt-Cache Benchmark](assets/ph-slide-1-kv-benchmark.png)
+![ContextPress 140-Turn Synthetic KV Prompt-Cache Simulation](assets/ph-slide-1-kv-benchmark.png)
 
-> **Key Finding (`python -I benchmark_contextpress.py`):** Modeling standard `0.10x` cached-prefix + `1.00x` uncached-suffix provider pricing across **140 multi-turn SWE tool-calling requests** (`5` trajectories × `28` turns), **naive sliding-window truncation (`messages[-k:]`) shrinks raw tokens `-78.51%` yet INCREASES effective KV-weighted API cost by `+13.27%`** (and breaks `tool_use`↔`tool_result` pairing on `5.71%` of turns). Hysteretic ContextPress cuts raw tokens **`-82.12%`**, keeps **`56.18%`** post-overflow message-history token caching (**`64.0%`** 100%-prefix-reuse turns), preserves **`100.0%`** tool-pair & task-spec validity, and reduces effective KV-weighted cost by **`+48.79%`**.
+> **Key Simulation Finding (`python -I benchmark_contextpress.py`):** Across **140 simulated SWE tool-calling requests** (`5` deterministic synthetic trajectories × `28` turns; tokens estimated via `ceil(utf8_json_bytes / 4)`), under modeled `0.10x` cached-prefix + `1.00x` uncached-suffix pricing, **naive sliding-window truncation (`messages[-k:]`) cuts estimated raw tokens `-78.51%` yet INCREASES modeled input cost by `+13.27%`** (and breaks `tool_use`↔`tool_result` pairing on `5.71%` of turns). Hysteretic ContextPress reduces **estimated total input tokens by `-82.12%` (`6,606,078 → 1,181,112`)**, **5-final-turn sum by `-93.42%` (`449,373 → 29,565`)**, and **peak single turn by `-87.87%` (`91,808 → 11,133`)**, while reducing **modeled `0.10x` KV cost by `-48.79%` vs. raw append-only** and **`-15.57%` vs. per-turn recompression** (`545,449` vs. `646,012` modeled tokens — widening to **`-17.39%`** under a `1.25x` 5-min cache-write surcharge) with **`100.0%`** `tool_use`↔`tool_result` pairing and `messages[0..1]` retention.
 
-| Policy | Cumulative Input Tokens | Final-Turn Sum (Peak) | Overall KV Prefix Hit % | Post-Overflow Msg Cache % | Post-Overflow 100% Reuse Turns | Effective KV Tokens (`0.1x` + `1.0x`) | `tool_use`↔`tool_result` Valid | Task Spec Retained |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1. Raw Append-Only Baseline** | `6,606,078` | `449,373` (`91,808`) | `93.20%` | `93.78%` | `100.0%` | `1,065,043.5` | `100.0%` | `100.0%` |
-| **2. Naive Sliding Window (`messages[-k:]`)** | `1,419,355` (`-78.51%`) | `50,723` (`11,964`) | `16.67%` | **`6.06%`** | **`6.4%`** | **`1,206,350.2` (`-13.27%` saved)** | **`94.29%`** | **`10.71%`** |
-| **3. Per-Turn Recompress (No Hysteresis)** | `774,512` (`-88.28%`) | `29,565` (`6,277`) | `18.43%` | `3.57%` | `0.0%` | `646,011.8` (`+39.34%` saved) | `100.0%` | `100.0%` |
-| **4. ContextPress (`v2.6.1` Hysteretic + Pinned Anchor)** | **`1,181,112` (`-82.12%`)** | **`29,565` (`11,133`)** | **`59.80%`** | **`56.18%`** | **`64.0%`** | **`545,449.2` (`+48.79%` saved)** | **`100.0%`** | **`100.0%`** |
+| Policy | Est. Cumulative Input Tokens | 5-Final-Turn Sum (`-%`) | Peak Single Turn (`-%`) | Overall KV Prefix Hit % | Post-Overflow Msg Cache % | Post-Overflow 100% Reuse Turns | Modeled KV Tokens (`0.1x` + `1.0x`) | `tool_use`↔`tool_result` Paired | `messages[0..1]` Retained |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **1. Raw Append-Only Baseline** | `6,606,078` | `449,373` (`0.00%`) | `91,808` (`0.00%`) | `93.20%` | `93.78%` | `100.0%` | `1,065,043.5` | `100.0%` | `100.0%` |
+| **2. Naive Sliding Window (`messages[-k:]`)** | `1,419,355` (`-78.51%`) | `50,723` (`-88.71%`) | `11,964` (`-86.97%`) | `16.67%` | **`6.06%`** | **`6.4%`** | **`1,206,350.2` (`+13.27%` cost)** | **`94.29%`** | **`10.71%`** |
+| **3. Per-Turn Recompress (No Hysteresis)** | `774,512` (`-88.28%`) | `29,565` (`-93.42%`) | `6,277` (`-93.16%`) | `18.43%` | `3.57%` | `0.0%` | `646,011.8` (`-39.34%` cost) | `100.0%` | `100.0%` |
+| **4. ContextPress (`v2.6.1` Hysteretic + Pinned Anchor)** | **`1,181,112` (`-82.12%`)** | **`29,565` (`-93.42%`)** | **`11,133` (`-87.87%`)** | **`59.80%`** | **`56.18%`** | **`64.0%`** | **`545,449.2` (`-48.79%` cost)** | **`100.0%`** | **`100.0%`** |
 
 ```bash
 git clone https://github.com/Gautham-AI-dev/vibeai-mit-tools.git
@@ -59,7 +59,7 @@ sha256sum -c SHA256SUMS.txt
 python -I benchmark_contextpress.py
 ```
 
-- **Honest Scope Disclosure:** Deterministic structural compression & KV-prefix stability benchmark. Downstream stochastic LLM generation quality requires separate live model evaluation ([try live 3B A/B execution in browser](https://vibeaitools.pro/try/?tab=live3b)).
+- **Honest Scope & Methodology Disclosure:** Synthetic 140-turn replay (`ceil(bytes/4)` estimated tokens, modeled `0.10x` cached / `1.00x` uncached input cost; does not send live API requests or measure GPU VRAM, latency, or downstream LLM task solve rate). Checks `tool_use`↔`tool_result` ID pairing and exact retention of `messages[0..1]`. Live model evaluations are published separately ([interactive 3B A/B test](https://vibeaitools.pro/try/?tab=live3b) & [`/verify/` ledger](https://vibeaitools.pro/verify/)).
 - **Interactive HTML Report:** https://vibeaitools.pro/benchmarks/contextpress-v261/
 
 ---
