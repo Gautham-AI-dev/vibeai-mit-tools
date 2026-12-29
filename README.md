@@ -41,6 +41,8 @@ You can inspect `vibeai-mit-tools` before installing it locally on the [Glama MC
 
 ## Reproducible 140-Turn KV Prompt-Cache Benchmark (`benchmarks/contextpress-v261/`)
 
+![ContextPress 140-Turn KV Prompt-Cache Benchmark](assets/ph-slide-1-kv-benchmark.png)
+
 > **Key Finding (`python -I benchmark_contextpress.py`):** Modeling standard `0.10x` cached-prefix + `1.00x` uncached-suffix provider pricing across **140 multi-turn SWE tool-calling requests** (`5` trajectories × `28` turns), **naive sliding-window truncation (`messages[-k:]`) shrinks raw tokens `-78.51%` yet INCREASES effective KV-weighted API cost by `+13.27%`** (and breaks `tool_use`↔`tool_result` pairing on `5.71%` of turns). Hysteretic ContextPress cuts raw tokens **`-82.12%`**, keeps **`56.18%`** post-overflow message-history token caching (**`64.0%`** 100%-prefix-reuse turns), preserves **`100.0%`** tool-pair & task-spec validity, and reduces effective KV-weighted cost by **`+48.79%`**.
 
 | Policy | Cumulative Input Tokens | Final-Turn Sum (Peak) | Overall KV Prefix Hit % | Post-Overflow Msg Cache % | Post-Overflow 100% Reuse Turns | Effective KV Tokens (`0.1x` + `1.0x`) | `tool_use`↔`tool_result` Valid | Task Spec Retained |
