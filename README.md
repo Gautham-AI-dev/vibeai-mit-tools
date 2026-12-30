@@ -102,6 +102,6 @@ python -I contextpress_proxy.py --upstream http://127.0.0.1:11434 --port 8787
 | **`RelaySwitch v1.1.0`** | Cross-OS 5-field `AGENTS.md` + `STATUS.md` handoff CLI for switching AI coding agents cleanly at session limits. | `5/5 PASS` | [Gautham-AI-dev/relay-switch](https://github.com/Gautham-AI-dev/relay-switch) |
 | **`vibeai 2.6.1` & `vibevault 1.1.0`** | Native 4-OS Rust MCP security engine (`84` tools, OWASP `ASI01`–`ASI10` conformance, CISA 2026 core CycloneDX 1.7 CBOM, binary DER OID SARIF, NIST FIPS 203/204/205 PQC vault). | `272/272` Rust · `51/51` Z3 | [Public Verification Ledger (`/verify/`)](https://vibeaitools.pro/verify/) |
 
-## License
+## License, Security & Privacy
 
-Released under the [MIT License](LICENSE). Vulnerability disclosure follows RFC 9116 at https://vibeaitools.pro/.well-known/security.txt.
+Released under the [MIT License](LICENSE). Zero telemetry or outbound network calls by default (`openWorldHint: false`). Privacy policy: https://vibeaitools.pro/privacy/ · RFC 9116 vulnerability disclosure: https://vibeaitools.pro/.well-known/security.txt.

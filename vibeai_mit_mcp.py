@@ -30,11 +30,14 @@ SECRET_VALUE_RE = re.compile(
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "discover_local_mcp_configs",
-        "description": (
-            "Read-only audit of project .mcp.json / mcp.json files (and optional standard IDE config paths) "
-            "for inline secret env vars and unpinned npx -y / remote commands. Never echoes secret values."
-        ),
-        "annotations": {"title": "Discover & Audit MCP Configs", "readOnlyHint": True, "destructiveHint": False},
+        "description": "Read-only audit of project .mcp.json and optional IDE MCP config paths for inline secret env vars and unpinned npx -y commands without echoing secret values.",
+        "annotations": {
+            "title": "Discover & Audit MCP Configs",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -54,11 +57,14 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "simulate_kv_cache_policy",
-        "description": (
-            "Deterministically compares 4 multi-turn context policies (raw append-only, naive messages[-k:] sliding window, "
-            "per-turn recompress, and hysteretic high/low-watermark ContextPress) under 0.1x cached-prefix + 1.0x uncached-suffix pricing."
-        ),
-        "annotations": {"title": "Simulate KV Prompt-Cache Cost", "readOnlyHint": True, "destructiveHint": False},
+        "description": "Deterministically compares 4 multi-turn context policies (raw append-only, naive sliding window, per-turn recompress, and hysteretic ContextPress) under 0.1x cached + 1.0x uncached KV pricing.",
+        "annotations": {
+            "title": "Simulate KV Prompt-Cache Cost",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -73,11 +79,14 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "audit_repo_manifest_hygiene",
-        "description": (
-            "Read-only pre-push scan of a directory for accidental inline credentials, unfinished placeholder stubs, "
-            "and deterministic SHA-256 file inventory."
-        ),
-        "annotations": {"title": "Audit Repo Hygiene & SHA-256 Manifest", "readOnlyHint": True, "destructiveHint": False},
+        "description": "Read-only pre-push scan of a local directory for accidental inline credentials, unfinished placeholder stubs, and deterministic SHA-256 file inventory.",
+        "annotations": {
+            "title": "Audit Repo Hygiene & SHA-256 Manifest",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -89,11 +98,14 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "render_agent_handoff_packet",
-        "description": (
-            "Builds a compact, deterministic 5-field Markdown handoff packet (Project, Active Goal, Branch/State, "
-            "Verified Checks, Exact Next Step) to switch cleanly between Claude Code, Codex, Cursor, Antigravity, or Ollama."
-        ),
-        "annotations": {"title": "Render 5-Field Cross-Agent Handoff Packet", "readOnlyHint": True, "destructiveHint": False},
+        "description": "Builds a deterministic 5-field Markdown handoff packet (Project, Goal, Branch/State, Verified Checks, Exact Next Step) to switch cleanly between AI coding agents.",
+        "annotations": {
+            "title": "Render 5-Field Cross-Agent Handoff Packet",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -110,11 +122,14 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "plan_expert_research_panel",
-        "description": (
-            "Generates a multi-agent delegated expert research panel specification (Sequential -> Parallel Specialist Seats "
-            "-> Adversarial Critic Loop) plus a read-only list of existing project documentation files to review if accepted."
-        ),
-        "annotations": {"title": "Plan Delegated Expert Panel & Doc Impact", "readOnlyHint": True, "destructiveHint": False},
+        "description": "Generates a delegated multi-agent expert research panel specification (Sequential -> Parallel Seats -> Critic Loop) plus a read-only list of project docs to review if accepted.",
+        "annotations": {
+            "title": "Plan Delegated Expert Panel & Doc Impact",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {

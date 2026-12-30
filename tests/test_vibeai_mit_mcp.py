@@ -30,6 +30,13 @@ class TestVibeAiMitMcp(unittest.TestCase):
             ],
         )
 
+        for tool in tlist["result"]["tools"]:
+            ann = tool.get("annotations", {})
+            self.assertIs(ann.get("readOnlyHint"), True, f"{tool['name']} missing readOnlyHint=True")
+            self.assertIs(ann.get("destructiveHint"), False, f"{tool['name']} missing destructiveHint=False")
+            self.assertIs(ann.get("idempotentHint"), True, f"{tool['name']} missing idempotentHint=True")
+            self.assertIs(ann.get("openWorldHint"), False, f"{tool['name']} missing openWorldHint=False")
+
     def test_all_five_tools_execute_cleanly(self) -> None:
         # 1. KV cache simulator verifies naive sliding window costs more than hysteretic ContextPress
         r_kv = vibeai_mit_mcp.handle_rpc(
