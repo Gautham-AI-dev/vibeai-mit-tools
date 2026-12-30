@@ -98,7 +98,7 @@ python -I contextpress_proxy.py --upstream http://127.0.0.1:11434 --port 8787
 | Project | Description | Verification | Link |
 | :--- | :--- | :--- | :--- |
 | **`PanelForge v1.1.0`** | Google ADK + Python stdlib multi-agent expert research panel + read-only repo doc-impact advisor (`DOC_UPDATE_SUGGESTIONS.md`). | `13/13 PASS` | [`./panel-forge/`](panel-forge/) |
-| **`ManifestGuard v1.1.0`** | Zero-dependency Python AST, leaked-secret, stub/TODO, and SHA-256 manifest-drift pre-push CLI (`<10 ms`). | `7/7 PASS` | [Gautham-AI-dev/manifest-guard](https://github.com/Gautham-AI-dev/manifest-guard) |
+| **`ManifestGuard v1.2.0`** | Zero-dependency Python zero-echo secret leak, AST stub/TODO, SHA256SUMS, and manifest-drift pre-push CLI. | `10/10 PASS` | [Gautham-AI-dev/manifest-guard](https://github.com/Gautham-AI-dev/manifest-guard) |
 | **`RelaySwitch v1.1.0`** | Cross-OS 5-field `AGENTS.md` + `STATUS.md` handoff CLI for switching AI coding agents cleanly at session limits. | `5/5 PASS` | [Gautham-AI-dev/relay-switch](https://github.com/Gautham-AI-dev/relay-switch) |
 | **`vibeai 2.6.1` & `vibevault 1.1.0`** | Native 4-OS Rust MCP security engine (`84` tools, OWASP `ASI01`–`ASI10` conformance, CISA 2026 core CycloneDX 1.7 CBOM, binary DER OID SARIF, NIST FIPS 203/204/205 PQC vault). | `272/272` Rust · `51/51` Z3 | [Public Verification Ledger (`/verify/`)](https://vibeaitools.pro/verify/) |
 
