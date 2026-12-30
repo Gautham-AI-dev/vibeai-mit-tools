@@ -66,6 +66,8 @@ python -I benchmark_contextpress.py
 
 ## Reproducible 126-Request Live CUDA GPU Head-to-Head Coding Benchmark (`benchmarks/contextpress-live-h2h/`)
 
+![126-Request Live CUDA GPU Head-to-Head Benchmark](assets/ph-slide-3-live-gpu-benchmark.png)
+
 To complement the 140-turn synthetic simulation with **real hardware BPE token counts, real CUDA GPU prefill latency, and real `python -I -m unittest` execution**, [`benchmarks/contextpress-live-h2h/run_live_h2h_benchmark.py`](benchmarks/contextpress-live-h2h/run_live_h2h_benchmark.py) runs **126 live Ollama `/api/chat` requests** (`6` held-out Python systems tasks × `7` live coding/repair turns × `3` policies) on `qwen2.5-coder:3b` (`NVIDIA GeForce RTX 3050 4 GB`, `OLLAMA_KV_CACHE_TYPE=f16`, `temperature=0.0`, `seed=42`, `num_ctx=8192`):
 
 | Policy (`126` Live LLM Requests) | Held-Out `unittest` Pass Rate | Compactions (`42` Turns) | Real BPE Prompt Tokens (`-%`) | Final-Turn Sum (`-%`) | Real CUDA Prefill Time (`Speedup`) | Modeled `0.10x` KV Cost | Modeled `1.25x` Write KV Cost |
