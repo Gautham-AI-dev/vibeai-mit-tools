@@ -59,8 +59,35 @@ sha256sum -c SHA256SUMS.txt
 python -I benchmark_contextpress.py
 ```
 
-- **Honest Scope & Methodology Disclosure:** Synthetic 140-turn replay (`ceil(bytes/4)` estimated tokens, modeled `0.10x` cached / `1.00x` uncached input cost; does not send live API requests or measure GPU VRAM, latency, or downstream LLM task solve rate). Checks `tool_use`↔`tool_result` ID pairing and exact retention of `messages[0..1]`. Live model evaluations are published separately ([interactive 3B A/B test](https://vibeaitools.pro/try/?tab=live3b) & [`/verify/` ledger](https://vibeaitools.pro/verify/)).
+- **Honest Scope & Methodology Disclosure:** Synthetic 140-turn replay (`ceil(bytes/4)` estimated tokens, modeled `0.10x` cached / `1.00x` uncached input cost; does not send live API requests or measure GPU VRAM, latency, or downstream LLM task solve rate). Checks `tool_use`↔`tool_result` ID pairing and exact retention of `messages[0..1]`. Live model evaluations are published below (`benchmarks/contextpress-live-h2h/`), on our [Engineering Research Blog](https://vibeaitools.pro/blog/), and on the [`/verify/` ledger](https://vibeaitools.pro/verify/).
 - **Interactive HTML Report:** https://vibeaitools.pro/benchmarks/contextpress-v261/
+
+---
+
+## Reproducible 126-Request Live CUDA GPU Head-to-Head Coding Benchmark (`benchmarks/contextpress-live-h2h/`)
+
+To complement the 140-turn synthetic simulation with **real hardware BPE token counts, real CUDA GPU prefill latency, and real `python -I -m unittest` execution**, [`benchmarks/contextpress-live-h2h/run_live_h2h_benchmark.py`](benchmarks/contextpress-live-h2h/run_live_h2h_benchmark.py) runs **126 live Ollama `/api/chat` requests** (`6` held-out Python systems tasks × `7` live coding/repair turns × `3` policies) on `qwen2.5-coder:3b` (`NVIDIA GeForce RTX 3050 4 GB`, `OLLAMA_KV_CACHE_TYPE=f16`, `temperature=0.0`, `seed=42`, `num_ctx=8192`):
+
+| Policy (`126` Live LLM Requests) | Held-Out `unittest` Pass Rate | Compactions (`42` Turns) | Real BPE Prompt Tokens (`-%`) | Final-Turn Sum (`-%`) | Real CUDA Prefill Time (`Speedup`) | Modeled `0.10x` KV Cost | Modeled `1.25x` Write KV Cost |
+| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| **1. `full_history`** | `1 / 6` (`16.67%`) | `0` | `192,079` (`0.00%`) | `44,991` (peak `8,126`) | `94,622.3 ms` (`1.00×`) | `64,290.7` | `76,813.7` |
+| **2. `tool_safe_sliding_window`** | `1 / 6` (`16.67%`) | `24` | `118,467` (`-38.32%`) | `19,565` (`-56.51%`) | `86,209.6 ms` (`1.10×`) | **`96,566.4` (`+50.20%` worse)** | **`120,099.5` (`+56.35%` worse)** |
+| **3. `contextpress_hysteretic`** | **`1 / 6` (`16.67%`)** | **`14`** | **`100,156` (`-47.86%`)** | **`18,062` (`-59.85%`)** | **`45,035.4 ms` (`2.10×` faster)** | **`58,305.1` (`-9.31%` vs Full / `-39.62%` vs Sliding)** | **`71,718.8` (`-6.63%` vs Full / `-40.28%` vs Sliding)** |
+
+- **Raw Receipt:** [`benchmarks/contextpress-live-h2h/LIVE_H2H_RESULTS.json`](benchmarks/contextpress-live-h2h/LIVE_H2H_RESULTS.json) (`sha256: e59fc1e9d6d31be6dda086ff4f57b5002156c2673a94712ae10d991eb78045e5`).
+- **Full Technical Write-Up (including why `OLLAMA_KV_CACHE_TYPE=q4_0` breaks 2-KV-head GQA code generation):** https://vibeaitools.pro/blog/kv-cache-sliding-window-vs-hysteretic-compaction/
+
+---
+
+## Drop-In Local HTTP ContextPress & Secret-Masking Proxy (`contextpress_proxy.py`)
+
+Point `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`, or local Ollama clients at [`contextpress_proxy.py`](contextpress_proxy.py) (`Python 3.10+` stdlib, zero external dependencies) for automatic hysteretic KV compaction, atomic `tool_use`↔`tool_result` / `tool_calls`↔`tool` preservation, and pre-egress `VibeCloak` credential masking:
+
+```bash
+python -I contextpress_proxy.py --upstream https://api.anthropic.com --port 8787
+# Or against local Ollama:
+python -I contextpress_proxy.py --upstream http://127.0.0.1:11434 --port 8787
+```
 
 ---
 
